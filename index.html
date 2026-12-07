@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ingeniería Digital | Soluciones Tecnológicas</title>
+  <meta name="description"
+    content="Desarrollo web, sistemas, soporte técnico, redes y automatización para negocios y personas en México. Atención local en Armería, Colima.">
+  <meta name="theme-color" content="#101c32">
+
+  <style>
+    :root {
+      --navy: #101c32;
+      --blue: #1677d2;
+      --cyan: #50c6f5;
+      --light: #f3f7fc;
+      --text: #26364b;
+      --muted: #68778a;
+      --white: #ffffff;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: var(--white);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: var(--cyan); }
+
+    .hero {
+      background: linear-gradient(135deg, #101c32, #174d7b);
+      color: white;
+      padding: 95px 0;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .tag {
+      display: inline-block;
+      background: #244a6d;
+      color: #9de3ff;
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 55px);
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #d5e5f5;
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: 13px 21px;
+      border-radius: 9px;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: #0759a7;
+      transform: translateY(-2px);
+    }
+
+    .button.secondary {
+      background: transparent;
+      border: 1px solid #8bb5d9;
+      margin-left: 8px;
+    }
+
+    section { padding: 75px 0; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .section-title p { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 25px;
+      border: 1px solid #e3eaf2;
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 5px 20px #122b4510;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .card p { color: var(--muted); font-size: 14px; }
+
+    .symbol {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .prices { background: var(--light); }
+
+    .price {
+      color: var(--blue);
+      font-size: 27px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .price-card ul {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .about {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 720px;
+      margin: 15px auto;
+      color: #d1deed;
+    }
+
+    .contact {
+      background: var(--light);
+    }
+
+    .contact-box {
+      max-width: 700px;
+      margin: auto;
+      padding: 30px;
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 5px 25px #122b4510;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 14px 0 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d5dfeb;
+      border-radius: 8px;
+      font: inherit;
+      background: white;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #81c7fa;
+      border-color: var(--blue);
+    }
+
+    .contact-box button {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .notice {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    footer {
+      padding: 30px 0;
+      text-align: center;
+      background: #0b1526;
+      color: #c4d2e2;
+      font-size: 13px;
+    }
+
+    .whatsapp {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 20;
+      background: #20b968;
+      color: white;
+      border-radius: 50px;
+      padding: 15px 19px;
+      font-weight: bold;
+      box-shadow: 0 5px 18px #0003;
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+
+      .nav {
+        flex-direction: column;
+      }
+
+      nav { justify-content: center; gap: 12px; }
+
+      .hero { padding: 65px 0; }
+
+      section { padding: 55px 0; }
+
+      .button.secondary {
+        margin: 10px 0 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="brand">INGENIERÍA DIGITAL</a>
+
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#precios">Precios</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="container hero-content">
+      <span class="tag">Armería, Colima · Atención en todo México</span>
+
+      <h1>Soluciones tecnológicas para hacer crecer tu negocio.</h1>
+
+      <p>
+        Desarrollo web, sistemas, soporte técnico, redes y
+        automatización. Tecnología accesible para personas,
+        emprendedores y empresas.
+      </p>
+
+      <a class="button" href="#contacto">
+        Solicitar cotización
+      </a>
+
+      <a class="button secondary" href="#servicios">
+        Ver servicios
+      </a>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="container">
+      <div class="section-title">
+        <h2>Mis servicios</h2>
+        <p>Soluciones adaptadas a tus necesidades.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="symbol">💻</div>
+          <h3>Desarrollo web</h3>
+          <p>
+            Páginas web, catálogos digitales y sitios
+            profesionales para negocios.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">🗄️</div>
+          <h3>Sistemas y bases de datos</h3>
+          <p>
+            Sistemas de inventarios, ventas, clientes
+            y administración.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">🖥️</div>
+          <h3>Soporte técnico</h3>
+          <p>
+            Mantenimiento, diagnóstico, configuración
+            y respaldos de información.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">🌐</div>
+          <h3>Redes y conectividad</h3>
+          <p>
+            Configuración de Wi-Fi, routers y
+            solución de problemas de conexión.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">📊</div>
+          <h3>Excel y Power BI</h3>
+          <p>
+            Reportes automatizados, indicadores y
+            dashboards empresariales.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">⚙️</div>
+          <h3>Automatización con Python</h3>
+          <p>
+            Automatización de tareas y procesos
+            para ahorrar tiempo.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="prices" id="precios">
+    <div class="container">
+      <div class="section-title">
+        <h2>Servicios y precios iniciales</h2>
+        <p>Solicita una propuesta adaptada a tu proyecto.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card price-card">
+          <h3>Soporte técnico</h3>
+          <div class="price">Desde $350</div>
+          <ul>
+            <li>Diagnóstico básico</li>
+            <li>Mantenimiento preventivo</li>
+            <li>Configuración de equipos</li>
+          </ul>
+          <a class="button" href="#contacto">Cotizar</a>
+        </article>
+
+        <article class="card price-card">
+          <h3>Página web</h3>
+          <div class="price">Desde $2,500</div>
+          <ul>
+            <li>Diseño adaptable</li>
+            <li>Secciones informativas</li>
+            <li>Contacto por WhatsApp</li>
+          </ul>
+          <a class="button" href="#contacto">Cotizar</a>
+        </article>
+
+        <article class="card price-card">
+          <h3>Automatización</h3>
+          <div class="price">Desde $1,500</div>
+          <ul>
+            <li>Automatización de Excel</li>
+            <li>Reportes empresariales</li>
+            <li>Optimización de procesos</li>
+          </ul>
+          <a class="button" href="#contacto">Cotizar</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="sobre-mi">
+    <div class="container">
+      <h2>Sobre mí</h2>
+      <p>
+        Soy ingeniero en Sistemas Computacionales y mi objetivo
+        es ayudar a personas y empresas a resolver sus necesidades
+        tecnológicas mediante soluciones prácticas y accesibles.
+      </p>
+      <p>
+        Ofrezco atención presencial en Armería y zonas cercanas,
+        además de servicios y proyectos remotos en todo México.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="container">
+      <div class="section-title">
+        <h2>Solicita una cotización</h2>
+        <p>Cuéntame qué necesitas y prepararé una propuesta.</p>
+      </div>
+
+      <form class="contact-box" id="quoteForm">
+        <label for="name">Nombre o empresa</label>
+        <input id="name" name="name" required
+          maxlength="100" placeholder="Tu nombre">
+
+        <label for="phone">Tu teléfono</label>
+        <input id="phone" name="phone" required
+          maxlength="20" type="tel" placeholder="Tu número de contacto">
+
+        <label for="service">Servicio que necesitas</label>
+        <select id="service" name="service" required>
+          <option value="">Selecciona un servicio</option>
+          <option>Desarrollo web</option>
+          <option>Desarrollo de sistemas</option>
+          <option>Soporte técnico</option>
+          <option>Redes y conectividad</option>
+          <option>Excel y Power BI</option>
+          <option>Automatización con Python</option>
+          <option>Otro servicio</option>
+        </select>
+
+        <label for="location">¿Dónde te encuentras?</label>
+        <input id="location" name="location" required
+          maxlength="100" placeholder="Ciudad y estado">
+
+        <label for="details">Describe tu proyecto</label>
+        <textarea id="details" name="details" required
+          maxlength="1500"
+          placeholder="Explícame qué necesitas..."></textarea>
+
+        <button class="button" type="submit">
+          Enviar solicitud por WhatsApp
+        </button>
+
+        <p class="notice">
+          Al continuar se abrirá WhatsApp con tu solicitud.
+          No se almacena información en esta página.
+        </p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Ingeniería Digital · Soluciones Tecnológicas</p>
+    <p>Armería, Colima · Atención en todo México</p>
+    <p>© <span id="year"></span> Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<a class="whatsapp" id="whatsappButton"
+  href="#" target="_blank" rel="noopener noreferrer"
+  aria-label="Contactar por WhatsApp">
+  WhatsApp
+</a>
+
+<script>
+  // CAMBIA ESTE NÚMERO POR TU WHATSAPP REAL.
+  // Incluye código de país, sin +, espacios ni guiones.
+  const WHATSAPP_NUMBER = "521XXXXXXXXXX";
+
+  const year = document.getElementById("year");
+  year.textContent = new Date().getFullYear();
+
+  function openWhatsApp(message) {
+    if (!/^52\d{10}$/.test(WHATSAPP_NUMBER)) {
+      alert("El administrador debe configurar el número de WhatsApp.");
+      return;
+    }
+
+    const url =
+      "https://wa.me/" + WHATSAPP_NUMBER +
+      "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  document.getElementById("whatsappButton")
+    .addEventListener("click", function(event) {
+      event.preventDefault();
+      openWhatsApp(
+        "Hola, encontré tu página web y quisiera información sobre tus servicios tecnológicos."
+      );
+    });
+
+  document.getElementById("quoteForm")
+    .addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const form = new FormData(event.currentTarget);
+
+      const message = [
+        "SOLICITUD DE COTIZACIÓN",
+        "",
+        "Nombre: " + form.get("name"),
+        "Teléfono: " + form.get("phone"),
+        "Servicio: " + form.get("service"),
+        "Ubicación: " + form.get("location"),
+        "Proyecto: " + form.get("details")
+      ].join("\n");
+
+      openWhatsApp(message);
+    });
+</script>
+
+</body>
+</html>
